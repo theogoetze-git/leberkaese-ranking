@@ -12,6 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="Leberkäse">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Kalam:wght@400;700&display=swap">
 <style>
 :root{
   --rot:#8B1A1A; --rot-hell:#B02020; --gold:#C8961A; --gold-hell:#E8B830;
@@ -20,13 +23,49 @@
   --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Georgia',serif;background:var(--creme);color:var(--text);min-height:100vh;}
+body{font-family:'Archivo',system-ui,sans-serif;font-variation-settings:'wdth' 100;background-color:var(--creme);color:var(--text);min-height:100vh;
+  /* Tischdecke: dezentes Karo im Beige + leichte Leinenstruktur */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(139,26,26,0.045) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(90deg, rgba(139,26,26,0.045) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(0deg, rgba(74,55,40,0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(74,55,40,0.025) 0 1px, transparent 1px 3px);
+}
+h1,h2,h3,.card-name,.score-big,.rank-badge{font-family:'Archivo',system-ui,sans-serif;}
 a{color:var(--rot);}
 
 /* HEADER */
-header{background:var(--rot);color:#fff;padding:1.2rem 1.5rem 0;position:sticky;top:0;z-index:900;box-shadow:0 2px 12px rgba(0,0,0,0.3);}
+header{background:var(--rot);color:#fff;padding:1.2rem 1.5rem 0;position:sticky;top:0;z-index:900;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.3);}
+header>*{position:relative;z-index:1;}
+.lk-float{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.lk-float span{position:absolute;bottom:-2.5rem;opacity:0;animation:lkSchweben linear infinite;}
+@keyframes lkSchweben{
+  0%{transform:translate(0,0) rotate(var(--r0));opacity:0;}
+  12%{opacity:var(--op);}
+  50%{transform:translate(var(--dx),-80px) rotate(var(--r1));}
+  88%{opacity:var(--op);}
+  100%{transform:translate(0,-170px) rotate(var(--r0));opacity:0;}
+}
+@media (max-width:480px){.header-top h1{font-size:0.98rem;font-variation-settings:"wdth" 64;white-space:nowrap;}}
+.lk-float span{display:block;}
+.lk-float img{display:block;width:100%;height:auto;}
+:root{--senf:#E9B820;}
+.senf-welle{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2714%27%20height%3D%278%27%3E%3Cpath%20d%3D%27M0%204%20Q3.5%200.5%207%204%20T14%204%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27/%3E%3C/svg%3E") repeat-x left center/14px 8px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2714%27%20height%3D%278%27%3E%3Cpath%20d%3D%27M0%204%20Q3.5%200.5%207%204%20T14%204%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27/%3E%3C/svg%3E") repeat-x left center/14px 8px;background:var(--senf);height:8px;}
+.titel-senf{display:inline-block;position:relative;padding-right:52px;}
+.titel-senf .senf-welle{position:absolute;left:0;right:46px;bottom:-9px;animation:senfSpritz 1.4s ease-out 0.4s both;}
+.titel-senf .tube{position:absolute;right:0;bottom:-18px;width:48px;transform:rotate(-8deg);transform-origin:right center;animation:senfDruck 1.4s ease-out 0.4s both;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));}
+.header-top .subtitle{margin-top:0.85rem;}
+@keyframes senfSpritz{from{clip-path:inset(0 0 0 100%);}to{clip-path:inset(0 0 0 0);}}
+@keyframes senfDruck{0%{transform:rotate(-8deg) scaleY(1);}15%{transform:rotate(-8deg) scaleY(0.75);}80%{transform:rotate(-8deg) scaleY(0.8);}100%{transform:rotate(-8deg) scaleY(1);}}
+.tab-btn.active{border-bottom-color:transparent;position:relative;}
+.tab-btn.active::after{content:"";position:absolute;left:0.7rem;right:0.7rem;bottom:-1px;height:7px;background:var(--senf);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2714%27%20height%3D%278%27%3E%3Cpath%20d%3D%27M0%204%20Q3.5%200.5%207%204%20T14%204%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27/%3E%3C/svg%3E") repeat-x left center/14px 7px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2714%27%20height%3D%278%27%3E%3Cpath%20d%3D%27M0%204%20Q3.5%200.5%207%204%20T14%204%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.2%27/%3E%3C/svg%3E") repeat-x left center/14px 7px;}
+.header-icon{width:52px;height:auto;flex-shrink:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.25));}
+@media (max-width:480px){.titel-senf{padding-right:34px;}.titel-senf .tube{width:30px;bottom:-13px;}.titel-senf .senf-welle{right:28px;}.header-icon{width:40px;}}
+@media (prefers-reduced-motion: reduce){.titel-senf .senf-welle,.titel-senf .tube{animation:none;}}
+
+@media (prefers-reduced-motion: reduce){.lk-float span{animation:none;opacity:var(--op);bottom:auto;top:var(--top);}}
 .header-top{display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;}
-.header-top h1{font-size:1.5rem;font-weight:normal;letter-spacing:0.03em;line-height:1.2;}
+.header-top h1{font-size:1.6rem;font-weight:800;font-variation-settings:'wdth' 80;letter-spacing:-0.01em;line-height:1.1;text-transform:uppercase;}
 .header-top .emoji{font-size:2rem;}
 .subtitle{font-size:0.8rem;opacity:0.75;margin-top:0.1rem;}
 .lk-counter{display:inline-flex;align-items:baseline;gap:0.4rem;margin-top:0.45rem;padding:0.2rem 0.65rem;border-radius:999px;background:rgba(255,255,255,0.14);font-size:0.78rem;line-height:1.3;}
@@ -118,7 +157,7 @@ select:focus,input:focus{border-color:var(--rot);}
 .edit-modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem;}
 .edit-modal{background:var(--karte);border-radius:var(--radius);max-width:600px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,0.35);overflow:hidden;}
 .edit-modal-header{background:var(--rot);color:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
-.edit-modal-header h2{font-size:1.1rem;font-weight:normal;}
+.edit-modal-header h2{font-size:1.1rem;font-weight:700;font-variation-settings:'wdth' 85;}
 .edit-modal-body{padding:1.5rem;display:flex;flex-direction:column;gap:0;}
 .form-group{margin-bottom:1rem;}
 .form-group label{display:block;font-size:0.82rem;color:var(--text-weich);margin-bottom:0.3rem;}
@@ -326,10 +365,62 @@ select:focus,input:focus{border-color:var(--rot);}
 
 @media(max-width:520px){
   .form-row{grid-template-columns:1fr;}
-  .header-top h1{font-size:1.2rem;}
+  .header-top h1{font-size:0.98rem;}
   .tab-btn{padding:0.5rem 0.7rem;font-size:0.8rem;}
   .ressourcen-hero h2{font-size:1.3rem;}
 }
+@media (max-width:480px){header .header-top{gap:0.55rem;}header .header-top .emoji{font-size:1.6rem;}header .header-top .admin-btn{padding:0.4rem 0.2rem;}}
+
+/* Wursttheke: Preisschild */
+.card-bild{position:relative;}
+.preisschild{display:inline-block;background:#fff;color:#1a1a1a;font-weight:800;font-variation-settings:'wdth' 72;font-size:1rem;letter-spacing:0.01em;padding:0.18rem 0.55rem 0.15rem;border:1.5px solid #2a2a2a;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,0.25);line-height:1.15;}
+.card-preis{margin-top:0.2rem;}
+.card-preis.am-spiess{position:absolute;right:16px;bottom:38px;margin:0;transform:rotate(-5deg);transform-origin:bottom center;z-index:2;}
+.card-preis.am-spiess::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:26px;margin-left:-1.5px;background:linear-gradient(90deg,#9a9a9a,#e8e8e8,#8a8a8a);border-radius:0 0 2px 2px;}
+.card-preis.am-spiess .preisschild{font-size:1.15rem;}
+
+/* Wursttheke: Nummernzettel */
+.lk-counter{background:#FFF6DE;color:var(--text);border-radius:3px;padding:0.3rem 0.8rem 0.3rem 0.7rem;gap:0.55rem;align-items:center;transform:rotate(-1.5deg);box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  -webkit-mask:radial-gradient(circle 4px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 4px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 4px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 4px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;}
+.lk-counter .nr-kopf{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-weich);writing-mode:vertical-rl;transform:rotate(180deg);border-right:1px dashed rgba(74,55,40,0.4);padding-left:0.3rem;}
+.lk-counter strong{font-size:1.55rem;font-weight:900;color:var(--rot);font-variation-settings:'wdth' 70;line-height:1;}
+.lk-counter .nr-text{display:flex;flex-direction:column;font-size:0.76rem;line-height:1.2;font-weight:600;}
+.lk-counter .lk-split{opacity:1;font-weight:400;font-size:0.68rem;color:var(--text-weich);}
+
+/* Wirtshaus: Kreidetafel */
+.kreidetafel{cursor:pointer;margin:0 auto 1.3rem;max-width:520px;padding:1rem 1.4rem 0.9rem;text-align:center;color:#F4F1E8;font-family:'Kalam',cursive;border:10px solid #7A4E2A;border-radius:6px;
+  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,0.07),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(255,255,255,0.05),transparent 50%),#2E3430;
+  box-shadow:inset 0 0 0 2px #5C3A1E,inset 0 0 25px rgba(0,0,0,0.5),0 4px 14px rgba(44,24,16,0.3);transform:rotate(-0.6deg);transition:transform 0.2s;}
+.kreidetafel:hover{transform:rotate(0deg) scale(1.01);}
+.tafel-titel{font-size:0.95rem;letter-spacing:0.15em;text-transform:uppercase;color:#F2D06B;border-bottom:2px dashed rgba(244,241,232,0.35);display:inline-block;padding:0 0.6rem 0.1rem;margin-bottom:0.35rem;}
+.tafel-name{font-size:1.65rem;font-weight:700;line-height:1.15;}
+.tafel-zeile{font-size:1rem;opacity:0.85;}
+.tafel-fuss{display:flex;justify-content:center;flex-wrap:wrap;gap:0.4rem 1.2rem;margin-top:0.35rem;font-size:1.05rem;}
+.tafel-platz{color:#F2D06B;}
+.tafel-notiz{font-size:1rem;opacity:0.8;margin-top:0.45rem;line-height:1.3;}
+
+/* Semmelpapier um die Fotos */
+.card-bild{padding:8px 8px 0;background:
+  linear-gradient(115deg,transparent 46%,rgba(0,0,0,0.035) 47%,transparent 49%),
+  linear-gradient(62deg,transparent 30%,rgba(0,0,0,0.03) 31%,transparent 34%),
+  linear-gradient(160deg,transparent 70%,rgba(0,0,0,0.03) 71%,transparent 73%),
+  linear-gradient(180deg,#FFFFFF,#F6F3EC);border-bottom:1px solid #ECE6D8;}
+.card-bild .card-img,.card-bild .card-img-placeholder{height:172px;border-radius:3px;display:block;box-shadow:0 1px 3px rgba(0,0,0,0.18);}
+.card-bild .card-img-placeholder{display:flex;}
+.card-bild .card-img-placeholder[style*="none"]{display:none !important;}
+.card-bild::after{content:"";display:block;height:8px;}
+
+/* Kassabon in der Detailansicht */
+.bon{position:relative;background:#fff;max-width:330px;margin:0.2rem auto 1.6rem;padding:1rem 1.1rem 0.9rem;font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;font-size:0.85rem;color:#222;box-shadow:0 3px 10px rgba(0,0,0,0.15);transform:rotate(0.5deg);}
+.bon::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/12px 10px repeat-x,linear-gradient(-135deg,#fff 50%,transparent 50%) 0 0/12px 10px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,0.08));}
+.bon-kopf{text-align:center;font-weight:700;line-height:1.5;margin-bottom:0.2rem;}
+.bon-strich{border-top:1.5px dashed #999;margin:0.5rem 0;}
+.bon-zeile{display:flex;align-items:baseline;gap:0.3rem;line-height:1.7;}
+.bon-punkte{flex:1;border-bottom:1.5px dotted #aaa;transform:translateY(-4px);}
+.bon-summe{font-weight:800;font-size:1rem;}
+.bon-fuss{text-align:center;font-size:0.8rem;margin-top:0.3rem;}
+@media (max-width:480px){.lk-counter{padding:0.18rem 0.6rem;margin-top:0.35rem;gap:0.4rem;}.lk-counter strong{font-size:1.15rem;}.lk-counter .nr-kopf{font-size:0.5rem;}.lk-counter .nr-text{font-size:0.68rem;}.lk-counter .lk-split{font-size:0.6rem;}.kreidetafel{border-width:8px;padding:0.8rem 1rem 0.7rem;}.tafel-name{font-size:1.35rem;}}
 </style>
 <!-- Firebase Realtime Database (Forum-Sync) -->
 <script type="module">
@@ -398,10 +489,11 @@ select:focus,input:focus{border-color:var(--rot);}
 <body>
 
 <header>
+  <div class="lk-float" id="lkFloat" aria-hidden="true"></div>
   <div class="header-top">
     <span class="emoji">🧱</span>
     <div style="flex:1;">
-      <h1>Wiener Leberkäse-Ranking</h1>
+      <h1 class="titel-senf">Wiener Leberkäse-Ranking<span class="senf-welle" aria-hidden="true"></span><img class="tube" src="senftube.svg" alt="" aria-hidden="true"></h1>
       <div class="subtitle">Leabagiovanni · Leistungskäse · Hoaßa Ziegel</div>
       <div class="lk-counter" id="lkCounter" style="display:none;"></div>
     </div>
@@ -421,6 +513,26 @@ select:focus,input:focus{border-color:var(--rot);}
     <button class="admin-btn" id="adminBtn" onclick="toggleAdmin()" title="Admin-Modus">🔒</button>
   </nav>
 </header>
+<script>
+(function(){
+  var box=document.getElementById('lkFloat'); if(!box) return;
+  var n=window.innerWidth<600?9:16;
+  for(var i=0;i<n;i++){
+    var e=document.createElement('span'); e.innerHTML='<img src="leberkaese.svg" alt="">';
+    var size=0.9+Math.random()*1.3, dur=9+Math.random()*10;
+    e.style.left=(i/n*100+Math.random()*(100/n))+'%';
+    e.style.width=(size*1.9)+'rem';
+    e.style.animationDuration=dur+'s';
+    e.style.animationDelay=(-Math.random()*dur)+'s';
+    e.style.setProperty('--op',(0.16+Math.random()*0.16).toFixed(2));
+    e.style.setProperty('--dx',(Math.random()*40-20).toFixed(0)+'px');
+    e.style.setProperty('--r0',(Math.random()*40-20).toFixed(0)+'deg');
+    e.style.setProperty('--r1',(Math.random()*60-30).toFixed(0)+'deg');
+    e.style.setProperty('--top',(Math.random()*80).toFixed(0)+'%');
+    box.appendChild(e);
+  }
+})();
+</script>
 <div class="admin-banner" id="adminBanner">⚡ Admin-Modus aktiv – Einträge bearbeiten möglich &nbsp;·&nbsp; <button onclick="setGithubToken()" style="background:none;border:1px solid rgba(74,55,40,0.4);border-radius:6px;padding:0.1rem 0.5rem;font-size:0.72rem;color:var(--braun);cursor:pointer;font-family:inherit;" title="GitHub Token für Foto-Sync">🔑 GitHub Token</button></div>
 
 <main>
@@ -431,7 +543,7 @@ select:focus,input:focus{border-color:var(--rot);}
     <span style="font-size:1.5rem;flex-shrink:0;">📲</span>
     <div style="flex:1;">
       <strong>Als App installieren</strong><br>
-      <span id="appInstallText">Tippe unten auf „Teilen“ und dann „Zum Home-Bildschirm“ — so hast du die App direkt am Handy (und Push-Benachrichtigungen laufen zuverlässiger).</span>
+      <span id="appInstallText">Tippe unten auf „Teilen“ und dann „Zum Home-Bildschirm“ – so hast du die App direkt am Handy (und Push-Benachrichtigungen laufen zuverlässiger).</span>
     </div>
     <button onclick="dismissAppHint()" style="background:rgba(255,255,255,0.22);border:none;color:#fff;border-radius:6px;padding:0.3rem 0.55rem;cursor:pointer;flex-shrink:0;font-size:0.9rem;">✕</button>
   </div>
@@ -506,7 +618,7 @@ select:focus,input:focus{border-color:var(--rot);}
 <div id="tab-bundeslaender" class="tab-content">
   <div class="bl-hero">
     <h2>🌍 Community-Leberkäse</h2>
-    <p>Von Wien bis Übersee — jeder kann hier seinen Leberkäse eintragen.</p>
+    <p>Von Wien bis Übersee – jeder kann hier seinen Leberkäse eintragen.</p>
   </div>
 
   <div class="bl-tabs">
@@ -611,7 +723,7 @@ select:focus,input:focus{border-color:var(--rot);}
           <input type="checkbox" id="bl-honorable" style="width:auto;margin:0;transform:scale(1.2);">
           <span>⭐ Als <strong>Honorable Mention</strong> eintragen</span>
         </label>
-        <p style="font-size:0.72rem;color:var(--text-weich);margin:0.4rem 0 0;line-height:1.4;">Für etwas, das <strong>kein klassischer Leberkäse</strong> ist, aber gut hierher passt — z.B. ein Gericht <em>mit</em> Leberkäse. Bekommt einen eigenen Sticker und zählt <strong>nicht</strong> ins Ranking.</p>
+        <p style="font-size:0.72rem;color:var(--text-weich);margin:0.4rem 0 0;line-height:1.4;">Für etwas, das <strong>kein klassischer Leberkäse</strong> ist, aber gut hierher passt – z.B. ein Gericht <em>mit</em> Leberkäse. Bekommt einen eigenen Sticker und zählt <strong>nicht</strong> ins Ranking.</p>
       </div>
       <div class="form-group">
         <label>Foto *</label>
@@ -634,7 +746,7 @@ select:focus,input:focus{border-color:var(--rot);}
 <div id="tab-benachrichtigungen" class="tab-content">
   <div class="bl-hero">
     <h2>🔔 Benachrichtigungen</h2>
-    <p>Ein Abo für alle Neuigkeiten aufs Handy — oder keins.</p>
+    <p>Ein Abo für alle Neuigkeiten aufs Handy – oder keins.</p>
   </div>
   <div style="background:var(--creme);border:1.5px solid var(--creme-dunkel);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1.2rem;">
     <strong>So aktivierst du sie:</strong>
@@ -1520,7 +1632,7 @@ function maybeShowAppHint() {
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   if (!isIOS) {
     const t = document.getElementById('appInstallText');
-    if (t) t.textContent = 'Im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen — so hast du die App direkt am Handy (und Push-Benachrichtigungen laufen zuverlässiger).';
+    if (t) t.textContent = 'Im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen – so hast du die App direkt am Handy (und Push-Benachrichtigungen laufen zuverlässiger).';
   }
   el.style.display = 'block';
 }
@@ -1599,7 +1711,7 @@ function updateTotalCounter() {
   const comm = (typeof blEntries !== 'undefined' ? blEntries : []).filter(e => e.gesamt !== null && e.gesamt !== undefined && !e.honorable).length;
   const total = wien + comm;
   if (!total) { el.style.display = 'none'; return; }
-  el.innerHTML = `🧱 <strong>${total}</strong> Leberkäse getestet <span class="lk-split">· ${wien} Wien · ${comm} Community</span>`;
+  el.innerHTML = `<span class="nr-kopf">Nummer</span><strong>${total}</strong><span class="nr-text">Leberkäse getestet<span class="lk-split">${wien} Wien · ${comm} Community</span></span>`;
   el.style.display = 'inline-flex';
 }
 
@@ -1665,7 +1777,7 @@ function makeCard(e, rank) {
   const placeholder = `<div class="card-img-placeholder" ${photoSrc?'style="display:none"':''}>🧱</div>`;
   const rankClass = rank===1?'gold':rank===2?'silver':rank===3?'bronze':'';
   const sorteHtml = e.sorte.length ? `<div class="card-sorte">${e.sorte.map(s=>`<span class="sorte-tag">${s}</span>`).join('')}</div>` : '';
-  const preisHtml = e.preis ? `<div class="card-preis">Preis: <strong>${e.preis.toFixed(2)} €</strong></div>` : '';
+  const preisHtml = e.preis ? `<div class="card-preis"><span class="preisschild">${e.preis.toFixed(2).replace('.',',')} €</span></div>` : '';
   const datumHtml = (e.datum||e.bezirk) ? `<div class="card-meta">${[e.bezirk,e.datum?formatDatum(e.datum):null].filter(Boolean).join(' · ')}</div>` : '';
   const anmerkungHtml = e.anmerkung ? `<div class="card-anmerkung">„${e.anmerkung}“</div>` : '';
   const barsHtml = e.kruste!==null ? `<div class="mini-bars">
@@ -1673,7 +1785,7 @@ function makeCard(e, rank) {
   </div>` : '';
 
   div.innerHTML = `
-    ${imgHtml}${placeholder}
+    <div class="card-bild">${imgHtml}${placeholder}${preisHtml.replace('card-preis','card-preis am-spiess')}</div>
     <div class="card-body">
       <div class="card-header">
         <div class="card-name">${e.name}</div>
@@ -1684,7 +1796,7 @@ function makeCard(e, rank) {
         <span class="score-big">${e.gesamt.toFixed(2)}</span>
         <span class="score-stars">${starsFor(e.gesamt)}</span>
       </div>
-      ${barsHtml}${preisHtml}${anmerkungHtml}
+      ${barsHtml}${anmerkungHtml}
     </div>
     <div class="edit-overlay ${adminMode?'show':''}">
       <button class="btn-edit-card" onclick="event.stopPropagation();openEditModal(${e.id})">✏️ Bearbeiten</button>
@@ -1710,7 +1822,7 @@ function makeCardUnrated(e) {
       </div>
       ${e.bezirk?`<div class="card-meta">${e.bezirk}</div>`:''}
       ${(e.sorte||[]).length?`<div class="card-sorte">${e.sorte.map(s=>`<span class="sorte-tag">${s}</span>`).join('')}</div>`:''}
-      ${e.preis?`<div class="card-preis">Preis: <strong>${e.preis.toFixed(2)} €</strong></div>`:''}
+      ${e.preis?`<div class="card-preis"><span class="preisschild">${e.preis.toFixed(2).replace('.',',')} €</span></div>`:''}
       ${e.anmerkung?`<div class="card-meta" style="font-style:italic;font-size:0.75rem;">${e.anmerkung}</div>`:''}
     </div>
     <div class="edit-overlay ${adminMode?'show':''}">
@@ -1775,7 +1887,7 @@ function openDetailModal(e) {
   document.getElementById('modalImgWrap').innerHTML = photoSrc
     ? `<img class="modal-img" src="${photoSrc}" alt="${e.name}" onerror="this.style.display='none'">` : '';
   document.getElementById('modalTitle').textContent = e.name;
-  document.getElementById('modalMeta').textContent = [e.bezirk, e.datum?formatDatum(e.datum):null, e.preis?e.preis.toFixed(2)+' €':null].filter(Boolean).join(' · ');
+  document.getElementById('modalMeta').textContent = [e.bezirk, e.datum?formatDatum(e.datum):null, e.preis?e.preis.toFixed(2).replace('.',',')+' €':null].filter(Boolean).join(' · ');
 
   const isLuxus = e.kategorie === 'luxus';
   const scoreWrap = document.querySelector('#modalOverlay .modal-score');
@@ -1792,12 +1904,26 @@ function openDetailModal(e) {
       document.getElementById('modalScore').textContent = '–';
       document.getElementById('modalScoreMax').textContent = 'noch nicht bewertet';
     }
-    document.getElementById('modalBars').innerHTML = e.kruste!==null ? [['Kruste',e.kruste],['Brot',e.brot],['Fleisch',e.fleisch]].map(([l,v])=>`
-      <div class="bar-row">
-        <span class="bar-label">${l}</span>
-        <div class="bar-track"><div class="bar-fill" style="width:${(v/10*100).toFixed(0)}%"></div></div>
-        <span class="bar-val">${v}</span>
-      </div>`).join('') : '';
+    if (e.gesamt !== null) {
+      // Kassabon statt Balken
+      if (scoreWrap) scoreWrap.style.display = 'none';
+      const komma = v => String(v).replace('.',',');
+      const zeile = (l,v,cls='') => `<div class="bon-zeile ${cls}"><span>${l}</span><span class="bon-punkte"></span><span>${v}</span></div>`;
+      const posten = e.kruste!==null ? [['Kruste',e.kruste],['Brot',e.brot],['Fleisch',e.fleisch]].map(([l,v])=>zeile(l, v!==null&&v!==undefined?komma(v):'-')).join('') : '';
+      document.getElementById('modalBars').innerHTML = `
+      <div class="bon">
+        <div class="bon-kopf">*** LK ***<br>${e.datum?formatDatum(e.datum):''}${e.bezirk?' · '+e.bezirk:''}</div>
+        <div class="bon-strich"></div>
+        ${posten}
+        ${posten?'<div class="bon-strich"></div>':''}
+        ${zeile('SUMME', komma(e.gesamt.toFixed(2))+' / 10','bon-summe')}
+        ${e.preis?zeile('Bezahlt', komma(e.preis.toFixed(2))+' €'):''}
+        <div class="bon-strich"></div>
+        <div class="bon-fuss">Mahlzeit!</div>
+      </div>`;
+    } else {
+      document.getElementById('modalBars').innerHTML = '';
+    }
   }
 
   const ann = document.getElementById('modalAnmerkung');
@@ -2430,15 +2556,16 @@ function renderStatistik() {
   const lkw = lkwPool.length ? lkwPool[seed % lkwPool.length] : null;
   const lkwPhoto = lkw ? getPhotoSrc(lkw) : null;
   const lkwFlag = (lkw && lkw.bundesland && typeof blFlag==='function') ? blFlag(lkw.bundesland) : '';
+  window._lkw = lkw;
+  const komma = v => v.toFixed(2).replace('.',',');
+  const lkwZeile = lkw ? [lkw.sorte && lkw.sorte.length ? lkw.sorte.join(', ') : null, lkw.bundesland ? (lkwFlag?lkwFlag+' ':'')+lkw.bundesland : lkw.bezirk].filter(Boolean).join(' · ') : '';
   const lkwHero = lkw ? `
-    <div style="position:relative;border-radius:16px;overflow:hidden;margin-bottom:1.5rem;background:linear-gradient(145deg,#8B1A1A,#5A0E0E);color:#F5E5C0;box-shadow:0 6px 20px rgba(0,0,0,0.18);">
-      ${lkwPhoto?`<img src="${lkwPhoto}" style="width:100%;height:190px;object-fit:cover;opacity:0.9;" onerror="this.style.display='none'">`:''}
-      <div style="padding:1rem 1.2rem 1.2rem;">
-        <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:#E8C87A;margin-bottom:0.35rem;">🎲 Leberkäse der Woche</div>
-        <div style="font-size:1.4rem;font-weight:bold;line-height:1.2;margin-bottom:0.25rem;">${lkwFlag?lkwFlag+' ':''}${lkw.name}</div>
-        <div style="font-size:0.85rem;color:#E8C87A;${lkw.anmerkung?'margin-bottom:0.7rem;':''}">${[lkw.bundesland||lkw.bezirk, lkw.gesamt!==null?lkw.gesamt.toFixed(2)+' ★':''].filter(Boolean).join(' · ')}</div>
-        ${lkw.anmerkung?`<div style="font-style:italic;font-size:0.92rem;line-height:1.45;">„${lkw.anmerkung}“</div>`:''}
-      </div>
+    <div class="kreidetafel" onclick="openDetailModal(window._lkw)" style="margin-bottom:1.5rem;">
+      <div class="tafel-titel">Leberkäse der Woche</div>
+      <div class="tafel-name">${lkw.name}</div>
+      ${lkwZeile?`<div class="tafel-zeile">${lkwZeile}</div>`:''}
+      <div class="tafel-fuss">${lkw.gesamt!==null?`<span>Note ${komma(lkw.gesamt)}</span>`:''}${lkw.preis?`<span>${komma(lkw.preis)} €</span>`:''}</div>
+      ${lkw.anmerkung?`<div class="tafel-notiz">„${lkw.anmerkung}“</div>`:''}
     </div>` : '';
 
   el.innerHTML = `
@@ -2997,7 +3124,7 @@ function makeBLCard(e, rank) {
   </div>` : '';
 
   div.innerHTML = `
-    ${imgHtml}${placeholder}
+    <div class="card-bild">${imgHtml}${placeholder}${e.preis?`<div class="card-preis am-spiess"><span class="preisschild">${e.preis.toFixed(2).replace('.',',')} €</span></div>`:''}</div>
     <div class="card-body">
       <div class="card-header">
         <div class="card-name">${e.name}</div>
@@ -3010,7 +3137,6 @@ function makeBLCard(e, rank) {
         <span class="score-big">${e.gesamt.toFixed(2)}</span>
         <span class="score-stars">${starsFor(e.gesamt)}</span>
       </div>${barsHtml}`:'<div class="card-meta" style="margin-top:0.3rem;">Noch nicht bewertet</div>'}
-      ${e.preis?`<div class="card-preis">Preis: <strong>${e.preis.toFixed(2)} €</strong></div>`:''}
       ${e.anmerkung?`<div class="card-anmerkung">„${e.anmerkung}“</div>`:''}
       ${e.autor?`<div class="card-meta" style="margin-top:0.3rem;">von ${e.autor}</div>`:''}
     </div>
