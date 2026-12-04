@@ -421,6 +421,61 @@ select:focus,input:focus{border-color:var(--rot);}
 .bon-summe{font-weight:800;font-size:1rem;}
 .bon-fuss{text-align:center;font-size:0.8rem;margin-top:0.3rem;}
 @media (max-width:480px){.lk-counter{padding:0.18rem 0.6rem;margin-top:0.35rem;gap:0.4rem;}.lk-counter strong{font-size:1.15rem;}.lk-counter .nr-kopf{font-size:0.5rem;}.lk-counter .nr-text{font-size:0.68rem;}.lk-counter .lk-split{font-size:0.6rem;}.kreidetafel{border-width:8px;padding:0.8rem 1rem 0.7rem;}.tafel-name{font-size:1.35rem;}}
+/* ═════════ MEILENSTEIN-POP-UP (wird so in index.html übernommen) ═════════ */
+.ms-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(44,24,16,0.62);backdrop-filter:blur(2px);}
+.ms-overlay.open{display:flex;animation:msFade .25s ease-out;}
+@keyframes msFade{from{opacity:0}to{opacity:1}}
+.ms-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3001;}
+.ms-karte{position:relative;z-index:3002;width:100%;max-width:400px;background:var(--karte);border-radius:20px;overflow:hidden;text-align:center;
+  box-shadow:0 18px 60px rgba(0,0,0,0.45);animation:msPop .55s cubic-bezier(.2,1.6,.4,1) both;}
+@keyframes msPop{0%{transform:scale(.4) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.ms-kopf{position:relative;padding:1.6rem 1rem 1.2rem;color:#fff;overflow:hidden;}
+.ms-body{padding:1.2rem 1.4rem 1.4rem;}
+.ms-titel{font-size:1.35rem;font-weight:800;font-variation-settings:'wdth' 80;line-height:1.15;margin-bottom:0.45rem;}
+.ms-text{font-size:0.93rem;color:var(--text-weich);line-height:1.45;margin-bottom:0.9rem;}
+.ms-eintrag{display:inline-flex;align-items:center;gap:0.5rem;background:var(--creme);border:1px dashed var(--braun-hell);border-radius:10px;padding:0.5rem 0.8rem;font-size:0.86rem;color:var(--braun);margin-bottom:1.1rem;max-width:100%;}
+.ms-eintrag img{width:30px;flex-shrink:0;}
+.ms-eintrag b{color:var(--text);}
+.ms-knopf{width:100%;font-family:inherit;font-size:1rem;font-weight:700;border:none;border-radius:12px;padding:0.8rem;cursor:pointer;color:#fff;}
+.ms-zu{position:absolute;top:0.6rem;right:0.7rem;z-index:2;background:rgba(255,255,255,0.18);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;}
+
+/* ── Vorlage 67 ── */
+.ms-67 .ms-kopf{background:var(--rot);
+  background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 14px, transparent 14px 28px);}
+.ms-67 .ms-label{font-family:'Kalam',cursive;font-size:1.05rem;opacity:.9;margin-bottom:0.2rem;}
+.ms-67 .ms-zahl{display:flex;justify-content:center;align-items:center;gap:0.35rem;height:118px;}
+.ms-67 .ms-ziffer{font-size:6.2rem;font-weight:900;font-variation-settings:'wdth' 70;line-height:1;color:var(--gold-hell);
+  text-shadow:0 4px 0 #5e1010;}
+.ms-67 .ms-ziffer.sechs{animation:msWiege 0.7s ease-in-out infinite;}
+.ms-67 .ms-ziffer.sieben{animation:msWiege 0.7s ease-in-out infinite reverse;}
+.ms-67 .ms-haende{font-size:2.1rem;display:flex;justify-content:center;gap:5.2rem;margin-top:-0.3rem;}
+.ms-67 .ms-haende span{display:inline-block;}
+.ms-67 .ms-haende span:first-child{animation:msWiege 0.7s ease-in-out infinite;}
+.ms-67 .ms-haende span:last-child{animation:msWiege 0.7s ease-in-out infinite reverse;}
+@keyframes msWiege{0%,100%{transform:translateY(-12px)}50%{transform:translateY(12px)}}
+.ms-67 .ms-titel{color:var(--rot);}
+.ms-67 .ms-knopf{background:var(--rot);box-shadow:0 3px 0 #5e1010;}
+
+/* ── Vorlage 100 ── */
+.ms-100 .ms-kopf{background:radial-gradient(circle at 50% 120%, #f6d36b 0%, var(--gold) 45%, #8a6510 100%);padding-top:1.4rem;}
+.ms-100 .ms-strahlen{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,0.16) 0 10deg, transparent 10deg 20deg);animation:msDreh 14s linear infinite;}
+@keyframes msDreh{to{transform:rotate(360deg)}}
+.ms-100 .ms-medaille{position:relative;width:150px;height:150px;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff3c4, var(--gold-hell) 40%, var(--gold) 75%, #8a6510);
+  border:5px solid #fff6d6;box-shadow:0 6px 0 #6e4f0c, 0 10px 24px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:msMedaille 2.4s ease-in-out infinite;}
+@keyframes msMedaille{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.04)}}
+.ms-100 .ms-medaille .ms-ziffer{font-size:4rem;font-weight:900;font-variation-settings:'wdth' 75;color:var(--rot);line-height:1;text-shadow:0 2px 0 rgba(255,255,255,0.6);}
+.ms-100 .ms-medaille small{font-family:'Kalam',cursive;font-size:0.95rem;color:var(--braun);margin-top:-0.1rem;}
+.ms-100 .ms-band{position:relative;margin:0.9rem auto 0;display:inline-block;background:var(--rot);color:#fff;font-weight:800;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 1.4rem;
+  clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);}
+.ms-100 .ms-titel{color:var(--braun);}
+.ms-100 .ms-knopf{background:var(--gold);box-shadow:0 3px 0 #8a6510;color:#fff;}
+.ms-100 .ms-zu{background:rgba(0,0,0,0.15);}
+
+@media (prefers-reduced-motion: reduce){
+  .ms-overlay *{animation:none !important;}
+}
 </style>
 <!-- Firebase Realtime Database (Forum-Sync) -->
 <script type="module">
@@ -1204,6 +1259,11 @@ select:focus,input:focus{border-color:var(--rot);}
 </div>
 
 <div class="toast" id="toast"></div>
+<!-- MEILENSTEIN-POP-UP (67. / 100. Leberkäse) -->
+<canvas class="ms-canvas" id="msCanvas"></canvas>
+<div class="ms-overlay" id="msOverlay" onclick="if(event.target===this)schliesseMeilenstein()">
+  <div class="ms-karte" id="msKarte"></div>
+</div>
 <button class="bl-fab" id="blFab" onclick="blOpenForm()" title="Eintrag hinzufügen" aria-label="Community-Eintrag hinzufügen">+</button>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2013,6 +2073,7 @@ async function saveEdit() {
   const newPhotoB64 = fileInput._b64 || null;
   fileInput._b64 = null;
 
+  const msVorher = msZaehler();
   const entryName = document.getElementById('e-name').value.trim() || entries[idx].name;
 
   // Foto-Update vorbereiten: erst lokal speichern, dann GitHub-Upload versuchen
@@ -2041,6 +2102,7 @@ async function saveEdit() {
   if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
   if (mapInstance) { mapInstance.eachLayer(l=>{if(l instanceof L.Marker)mapInstance.removeLayer(l);}); addMapMarkers(); }
   closeEditModal();
+  pruefeMeilenstein(msVorher, entries[idx]);
 
   // GitHub-Upload im Hintergrund (wenn Token vorhanden und neues Foto)
   if (newPhotoB64 && sessionStorage.getItem('lk_gh_token')) {
@@ -2081,6 +2143,7 @@ async function addEntry() {
   const fleisch = numFromId('f-fleisch');
   const hasR = !isNaN(kruste) && !isNaN(brot) && !isNaN(fleisch);
   const newId = Math.max(...entries.map(e=>e.id), 0) + 1;
+  const msVorher = msZaehler();
 
   const fileInput = document.getElementById('f-foto');
   let newPhotoB64 = null;
@@ -2112,6 +2175,7 @@ async function addEntry() {
   document.getElementById('f-foto-preview').classList.remove('show');
   buildSortePills(); buildBezirkSelect(); renderCards();
   if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+  pruefeMeilenstein(msVorher, entries[entries.length-1]);
 
   // GitHub-Upload im Hintergrund
   if (newPhotoB64 && sessionStorage.getItem('lk_gh_token')) {
@@ -2234,6 +2298,122 @@ function initChart() {
 }
 
 // ─── TOAST ────────────────────────────────────────────
+// ─── MEILENSTEINE (67. / 100. Leberkäse) ─────────────
+// Zählt wie updateTotalCounter: bewertete Wien-Einträge + bewertete Community-Einträge, ohne Honorable Mentions
+const MS_MEILENSTEINE = [67, 100];
+function msZaehler() {
+  const wien = (typeof entries !== 'undefined' ? entries : []).filter(e => e.gesamt !== null && e.gesamt !== undefined).length;
+  const comm = (typeof blEntries !== 'undefined' ? blEntries : []).filter(e => e.gesamt !== null && e.gesamt !== undefined && !e.honorable).length;
+  return wien + comm;
+}
+function pruefeMeilenstein(vorher, entry) {
+  const jetzt = msZaehler();
+  if (jetzt > vorher && MS_MEILENSTEINE.includes(jetzt)) setTimeout(() => zeigeMeilenstein(jetzt, entry), 350);
+}
+const MS_LK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 46"><rect x="14" y="5" width="49" height="36" rx="11" fill="#B9672F" stroke="#5E2E10" stroke-width="3"/><path d="M24 10.5 H50 Q57 10.5 58 17" fill="none" stroke="#E3A15E" stroke-width="3" stroke-linecap="round"/><ellipse cx="45" cy="27" rx="9.5" ry="2.6" fill="#D48C4C"/><rect x="3" y="6" width="22" height="35" rx="9" fill="#F4ADA4" stroke="#5E2E10" stroke-width="3"/><circle cx="10" cy="18" r="1.9" fill="#D9837B"/><circle cx="18" cy="14" r="1.4" fill="#D9837B"/><circle cx="16" cy="25" r="1.6" fill="#D9837B"/><circle cx="9" cy="31" r="1.4" fill="#D9837B"/><circle cx="17" cy="35" r="1.2" fill="#D9837B"/></svg>');
+const msLkImg = new Image(); msLkImg.src = MS_LK;
+
+function msEsc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function zeigeMeilenstein(n, entry) {
+  const karte = document.getElementById('msKarte');
+  const wer = entry.autor ? `von <b>${msEsc(entry.autor)}</b>` : '';
+  const eintrag = `<div class="ms-eintrag"><img src="${MS_LK}" alt=""><span><b>${msEsc(entry.name)}</b> ${wer}</span></div>`;
+
+  if (n === 67) {
+    karte.className = 'ms-karte ms-67';
+    karte.innerHTML = `
+      <div class="ms-kopf">
+        <button class="ms-zu" onclick="schliesseMeilenstein()" aria-label="Schließen">✕</button>
+        <div class="ms-label">Eintrag Nummer</div>
+        <div class="ms-zahl"><span class="ms-ziffer sechs">6</span><span class="ms-ziffer sieben">7</span></div>
+        <div class="ms-haende"><span>🫴</span><span>🫴</span></div>
+      </div>
+      <div class="ms-body">
+        <div class="ms-titel">Gratuliere! Six-Seven!</div>
+        <div class="ms-text">Das ist der 67. Leberkäse im Ranking.</div>
+        ${eintrag}
+        <button class="ms-knopf" onclick="schliesseMeilenstein()">6-7 🤷</button>
+      </div>`;
+  } else {
+    karte.className = 'ms-karte ms-100';
+    karte.innerHTML = `
+      <div class="ms-kopf">
+        <div class="ms-strahlen"></div>
+        <button class="ms-zu" onclick="schliesseMeilenstein()" aria-label="Schließen">✕</button>
+        <div class="ms-medaille"><span class="ms-ziffer">100</span><small>Leberkäse</small></div>
+        <div class="ms-band">Jubiläum</div>
+      </div>
+      <div class="ms-body">
+        <div class="ms-titel">Gratuliere zum 100. Eintrag!</div>
+        <div class="ms-text">Du hast die Dreistelligkeit eingeläutet.</div>
+        ${eintrag}
+        <button class="ms-knopf" onclick="schliesseMeilenstein()">Prost! 🍺</button>
+      </div>`;
+  }
+  document.getElementById('msOverlay').classList.add('open');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) msKonfetti(n);
+}
+
+function schliesseMeilenstein() {
+  document.getElementById('msOverlay').classList.remove('open');
+  msStop = true;
+}
+
+/* ── Konfetti (ohne externe Bibliothek) ── */
+let msStop = false;
+function msKonfetti(n) {
+  const cv = document.getElementById('msCanvas');
+  const ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  msStop = false;
+
+  const farben = n === 100
+    ? ['#C8961A','#E8B830','#F6D36B','#FFF3C4','#8B1A1A','#FFFFFF']
+    : ['#8B1A1A','#B02020','#E8B830','#E9B820','#F5EFE0','#7A5C48'];
+  const teile = [];
+  const neu = (x, y, vx, vy) => {
+    const r = Math.random();
+    let art = r < 0.45 ? 'streifen' : r < 0.75 ? 'punkt' : r < 0.9 ? 'lk' : 'zahl';
+    teile.push({x, y, vx, vy, rot: Math.random()*6.28, vr:(Math.random()-.5)*0.3,
+      w: 6+Math.random()*6, h: 10+Math.random()*8, farbe: farben[Math.random()*farben.length|0],
+      art, text: n === 100 ? '100' : (Math.random()<.5?'6':'7'), wobble: Math.random()*6.28, leben: 0});
+  };
+  // Zwei Kanonen von unten links / rechts
+  const schuss = (anzahl) => {
+    for (let i=0;i<anzahl;i++){
+      neu(-10, H*0.75, 6+Math.random()*9, -(10+Math.random()*9));
+      neu(W+10, H*0.75, -(6+Math.random()*9), -(10+Math.random()*9));
+    }
+  };
+  schuss(90);
+  setTimeout(()=>!msStop && schuss(60), 450);
+  if (n === 100) setTimeout(()=>!msStop && schuss(80), 1100);
+  // Regen von oben
+  let regenBis = performance.now() + (n === 100 ? 4500 : 3000);
+
+  function tick(t){
+    ctx.clearRect(0,0,W,H);
+    if (!msStop && t < regenBis) for (let i=0;i<(n===100?4:3);i++) neu(Math.random()*W, -20, (Math.random()-.5)*2, 1+Math.random()*2);
+    for (let i=teile.length-1;i>=0;i--){
+      const p = teile[i];
+      p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985;
+      p.wobble += 0.12; p.x += p.vx + Math.sin(p.wobble)*0.6; p.y += p.vy; p.rot += p.vr; p.leben++;
+      if (p.y > H+40) { teile.splice(i,1); continue; }
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      if (p.art==='streifen'){ ctx.fillStyle=p.farbe; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.wobble))+2); }
+      else if (p.art==='punkt'){ ctx.fillStyle=p.farbe; ctx.beginPath(); ctx.arc(0,0,p.w/2,0,6.28); ctx.fill(); }
+      else if (p.art==='lk' && msLkImg.complete){ ctx.drawImage(msLkImg,-14,-10,28,20); }
+      else { ctx.fillStyle=p.farbe; ctx.font='900 '+(n===100?16:22)+'px Archivo, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(p.text,0,0); }
+      ctx.restore();
+    }
+    if (teile.length) requestAnimationFrame(tick); else ctx.clearRect(0,0,W,H);
+  }
+  requestAnimationFrame(tick);
+}
+
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
@@ -3185,6 +3365,7 @@ async function addBLEntry() {
   if (btn) { btn.disabled = true; btn.textContent = 'Wird gespeichert…'; }
 
   try {
+    const msVorher = msZaehler();
     const newId = Date.now();
     let photoB64 = fileInput._b64 || '';
     if (!photoB64 && fileInput.files[0]) photoB64 = await readFileAsB64(fileInput.files[0]);
@@ -3217,6 +3398,7 @@ async function addBLEntry() {
     document.getElementById('bl-foto-preview').classList.remove('show');
     showToast('✓ Eintrag gespeichert!');
     blShowTab('liste', document.querySelector('.bl-tab-pill'));
+    pruefeMeilenstein(msVorher, entry);
   } catch(err) {
     console.error(err); showToast('Fehler beim Speichern – bitte nochmal.');
   } finally {
