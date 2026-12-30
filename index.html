@@ -339,29 +339,6 @@ select:focus,input:focus{border-color:var(--rot);}
 .bl-fab.show{display:block;}
 @media(min-width:900px){.bl-fab.show{display:none;}}
 
-/* ADVENT */
-.advent-hero{background:linear-gradient(135deg,#1F4A2C,#123220);color:#F5EFE0;border-radius:var(--radius);padding:1.6rem;text-align:center;margin-bottom:1.3rem;}
-.advent-hero h2{font-size:1.5rem;font-weight:normal;margin-bottom:0.3rem;}
-.advent-hero p{opacity:0.8;font-size:0.88rem;font-style:italic;}
-.advent-today{display:grid;grid-template-columns:minmax(0,360px);justify-content:center;margin-bottom:1.6rem;}
-.advent-today-label{text-align:center;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-weich);margin-bottom:0.5rem;}
-.advent-today-label strong{color:var(--rot);font-size:0.95rem;letter-spacing:0.05em;}
-.advent-src{display:inline-block;font-size:0.7rem;border-radius:8px;padding:0.15rem 0.5rem;margin-left:0.3rem;background:rgba(31,74,44,0.12);color:#1F4A2C;text-transform:none;letter-spacing:0;}
-.advent-countdown{text-align:center;background:var(--karte);border-radius:var(--radius);padding:1.6rem 1rem;box-shadow:0 2px 10px var(--schatten);margin-bottom:1.6rem;}
-.advent-countdown .big{font-size:2.6rem;font-weight:bold;color:var(--rot);line-height:1;}
-.advent-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.6rem;max-width:560px;margin:0 auto;}
-.advent-door{aspect-ratio:1;border-radius:10px;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;font-size:1.3rem;font-weight:bold;transition:transform 0.15s;padding:0.2rem;overflow:hidden;}
-.advent-door small{font-size:0.58rem;font-weight:normal;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.advent-door.open{background:var(--karte);color:var(--rot);box-shadow:0 2px 8px var(--schatten);}
-.advent-door.open:hover{transform:translateY(-2px);}
-.advent-door.today{background:var(--rot);color:#fff;box-shadow:0 0 0 3px var(--gold-hell);}
-.advent-door.selected{box-shadow:0 0 0 3px var(--gold);}
-.advent-door.today.selected{box-shadow:0 0 0 3px var(--gold-hell);}
-.advent-door.locked{background:repeating-linear-gradient(45deg,#1F4A2C,#1F4A2C 8px,#245433 8px,#245433 16px);color:rgba(245,239,224,0.75);cursor:default;}
-.advent-door.locked.preview{cursor:pointer;outline:2px dashed var(--gold-hell);outline-offset:-4px;}
-.advent-door.locked.day24{background:repeating-linear-gradient(45deg,#8B1A1A,#8B1A1A 8px,#9a2222 8px,#9a2222 16px);color:var(--gold-hell);}
-.advent-note{text-align:center;font-size:0.78rem;color:var(--text-weich);margin-top:1rem;font-style:italic;}
-@media(max-width:520px){.advent-grid{grid-template-columns:repeat(4,1fr);}}
 
 @media(max-width:520px){
   .form-row{grid-template-columns:1fr;}
@@ -497,7 +474,6 @@ select:focus,input:focus{border-color:var(--rot);}
       const data = snapshot.val();
       if (data) {
         const fbEntries = Object.values(data);
-        window._fbEntriesLoaded = true;
         if (typeof window._setEntries === 'function') window._setEntries(fbEntries);
       } else {
         // Firebase leer → lokale Einträge hochladen
@@ -510,19 +486,11 @@ select:focus,input:focus{border-color:var(--rot);}
       const data = snapshot.val();
       if (data) {
         const fbBL = Object.values(data);
-        window._fbBLLoaded = true;
         if (typeof window._setBLEntries === 'function') window._setBLEntries(fbBL);
       } else {
         // Firebase leer → lokale BL-Einträge hochladen
         if (typeof window._initFirebaseBL === 'function') window._initFirebaseBL();
       }
-    });
-
-    // Live-Listener: Adventkalender (eingefrorene Reihenfolge pro Jahr)
-    onValue(ref(db, 'advent'), snapshot => {
-      window._adventFB = snapshot.val() || {};
-      window._adventLoaded = true;
-      if (typeof window._onAdvent === 'function') window._onAdvent();
     });
 
     // Live-Listener: Forum-Posts in Echtzeit empfangen
@@ -556,7 +524,6 @@ select:focus,input:focus{border-color:var(--rot);}
   </div>
   <nav>
     <button class="tab-btn active" onclick="showTab('rangliste',this)">🏆 Rangliste</button>
-    <button class="tab-btn" onclick="showTab('advent',this)">🎄 Advent</button>
     <button class="tab-btn" onclick="showTab('bundeslaender',this)">🌍 Community</button>
     <button class="tab-btn" onclick="showTab('forum',this)">💬 Forum</button>
     <button class="tab-btn" id="notifyTabBtn" onclick="showTab('benachrichtigungen',this)">🔔 Benachrichtigungen</button>
@@ -635,17 +602,6 @@ select:focus,input:focus{border-color:var(--rot);}
   <div class="pill-group" id="sortePills" style="margin-bottom:1rem;"></div>
   <div class="cards-grid" id="cardsGrid"></div>
   <div id="noResults" style="display:none;text-align:center;padding:2rem;color:var(--text-weich);">Keine Einträge gefunden.</div>
-</div>
-
-<!-- ADVENT -->
-<div id="tab-advent" class="tab-content">
-  <div class="advent-hero">
-    <h2>🎄 Leberkäse-Adventkalender</h2>
-    <p>24 Ziegel bis Weihnachten.</p>
-  </div>
-  <div id="adventToday"></div>
-  <div class="advent-grid" id="adventGrid"></div>
-  <div id="adventNote" class="advent-note"></div>
 </div>
 
 <!-- FORUM -->
@@ -1451,7 +1407,6 @@ function normalizeEntry(e) {
 // Von Firebase-Modul aufgerufen wenn Einträge sich ändern
 window._setEntries = function(fbEntries) {
   if (!fbEntries || fbEntries.length === 0) return;
-  setTimeout(() => window._onAdvent && window._onAdvent(), 0);
   // Lokale photoB64-Caches erhalten (nicht in Firebase gespeichert)
   const localB64 = {};
   entries.forEach(e => { if (e.photoB64) localB64[e.id] = e.photoB64; });
@@ -1486,7 +1441,7 @@ window._setEntries = function(fbEntries) {
   localStorage.setItem('lk_entries', JSON.stringify(entries));
   // Kein Re-render wenn Edit-Modal offen (würde Formular zurücksetzen)
   if (document.getElementById('editModalOverlay')?.classList.contains('open')) return;
-  buildSortePills(); buildBezirkSelect(); renderCards(); renderLuxusCards();
+  buildSortePills(); buildBezirkSelect(); renderCards();
   if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
 };
 
@@ -1516,7 +1471,7 @@ async function loadPhotoMap() {
         changed = true;
       }
     });
-    if (changed) { save(); renderCards(); renderLuxusCards(); }
+    if (changed) { save(); renderCards(); }
   } catch(err) { /* offline – kein Problem */ }
 }
 loadPhotoMap();
@@ -1719,7 +1674,6 @@ function toggleAdmin() {
   }
   updateAdminUI();
   renderCards();
-  renderLuxusCards();
   renderForum();
   renderBLCards();
 }
@@ -1750,7 +1704,6 @@ function showTab(name, btn) {
   document.getElementById('tab-' + name).classList.add('active');
   if (btn) btn.classList.add('active');
   if (name === 'karte')   setTimeout(initMap, 50);
-  if (name === 'advent')    setTimeout(renderAdvent, 30);
   if (name === 'forum')     setTimeout(renderForum, 50);
   if (name === 'statistik') setTimeout(() => { renderStatistik(); try { initChart(); } catch(err) { console.warn('Chart:', err); } }, 50);
   const fab = document.getElementById('blFab');
@@ -1772,6 +1725,9 @@ function updateTotalCounter() {
   el.style.display = 'inline-flex';
 }
 
+// Foto vorhanden, aber keine Note: gilt als getestet und steht in der Rangliste (ohne Platz, hinter den benoteten)
+function istGetestet(e) { return e.gesamt !== null || !!getPhotoSrc(e); }
+
 function renderCards() {
   updateTotalCounter();
   const sort = document.getElementById('sortSelect').value;
@@ -1779,8 +1735,8 @@ function renderCards() {
   const search = document.getElementById('searchInput').value.toLowerCase().trim();
   const nurBewertet = document.getElementById('nurBewertet').checked;
 
-  let rated = entries.filter(e => e.gesamt !== null && e.kategorie !== 'luxus');
-  let unrated = entries.filter(e => e.gesamt === null && e.kategorie !== 'luxus');
+  let rated = entries.filter(e => istGetestet(e));
+  let unrated = entries.filter(e => !istGetestet(e));
 
   if (bezirk) { rated = rated.filter(e => e.bezirk === bezirk); unrated = unrated.filter(e => e.bezirk === bezirk); }
   if (search) { rated = rated.filter(e => e.name.toLowerCase().includes(search)); unrated = unrated.filter(e => e.name.toLowerCase().includes(search)); }
@@ -1791,7 +1747,7 @@ function renderCards() {
   }
 
   const sortFns = {
-    gesamt: (a,b) => b.gesamt - a.gesamt,
+    gesamt: (a,b) => (b.gesamt ?? -1) - (a.gesamt ?? -1),
     preis_asc: (a,b) => (a.preis||99) - (b.preis||99),
     preis_desc: (a,b) => (b.preis||0) - (a.preis||0),
     datum: (a,b) => b.datum.localeCompare(a.datum),
@@ -1846,13 +1802,13 @@ function makeCard(e, rank) {
     <div class="card-body">
       <div class="card-header">
         <div class="card-name">${e.name}</div>
-        <span class="rank-badge ${rankClass}">${rank}</span>
+        ${rank ? `<span class="rank-badge ${rankClass}">${rank}</span>` : '<span class="badge-unbewertet" style="white-space:nowrap;">Note folgt</span>'}
       </div>
       ${datumHtml}${sorteHtml}
-      <div style="display:flex;align-items:baseline;gap:0.5rem;margin-top:0.2rem;">
+      ${e.gesamt !== null ? `<div style="display:flex;align-items:baseline;gap:0.5rem;margin-top:0.2rem;">
         <span class="score-big">${e.gesamt.toFixed(2)}</span>
         <span class="score-stars">${starsFor(e.gesamt)}</span>
-      </div>
+      </div>` : ''}
       ${barsHtml}${anmerkungHtml}
     </div>
     <div class="edit-overlay ${adminMode?'show':''}">
@@ -2098,7 +2054,7 @@ async function saveEdit() {
   };
 
   save();
-  buildSortePills(); buildBezirkSelect(); renderCards(); renderLuxusCards();
+  buildSortePills(); buildBezirkSelect(); renderCards();
   if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
   if (mapInstance) { mapInstance.eachLayer(l=>{if(l instanceof L.Marker)mapInstance.removeLayer(l);}); addMapMarkers(); }
   closeEditModal();
@@ -2110,7 +2066,7 @@ async function saveEdit() {
     uploadPhotoToGitHub(newPhotoB64, id, entryName)
       .then(filename => {
         const i = entries.findIndex(x => x.id === id);
-        if (i >= 0) { entries[i].foto = filename; entries[i].photoB64 = null; save(); renderCards(); renderLuxusCards(); }
+        if (i >= 0) { entries[i].foto = filename; entries[i].photoB64 = null; save(); renderCards(); }
         showToast('✅ Foto im Repo gespeichert! Auf allen Geräten sichtbar.');
       })
       .catch(err => {
@@ -2269,8 +2225,8 @@ function addMapMarkers() {
   const grayIcon = L.divIcon({className:'', html:`<div style="background:#888;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.3)"></div>`, iconSize:[10,10], iconAnchor:[5,5]});
   entries.forEach(e => {
     if (e.lat===null) return;
-    const popup = `<strong>${e.name}</strong>${e.bezirk?' ('+e.bezirk+')':''}<br>${e.gesamt!==null?'⭐ '+e.gesamt.toFixed(2)+' / 10':'Noch zu testen'}${e.preis?' · '+e.preis.toFixed(2)+' €':''}`;
-    L.marker([e.lat,e.lng],{icon:e.gesamt!==null?redIcon:grayIcon}).addTo(mapInstance).bindPopup(popup);
+    const popup = `<strong>${e.name}</strong>${e.bezirk?' ('+e.bezirk+')':''}<br>${e.gesamt!==null?'⭐ '+e.gesamt.toFixed(2)+' / 10':istGetestet(e)?'Getestet, Note folgt':'Noch zu testen'}${e.preis?' · '+e.preis.toFixed(2)+' €':''}`;
+    L.marker([e.lat,e.lng],{icon:istGetestet(e)?redIcon:grayIcon}).addTo(mapInstance).bindPopup(popup);
   });
 }
 
@@ -2466,150 +2422,6 @@ async function sendKontakt() {
   }
 }
 
-// ─── ADVENTKALENDER ───────────────────────────────────
-// 24 bestbewertete Leberkäse aus Wien-Rangliste + Community (ohne Honorable Mentions).
-// Türchen 1 = Platz 24 … Türchen 24 = Platz 1. Reihenfolge wird am 1.12. in Firebase eingefroren.
-let adventSelected = null;
-
-function adventNow() {
-  const [y, m, d] = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' }).split('-').map(Number);
-  const year = m === 1 ? y - 1 : y;          // im Jänner noch der Kalender vom Dezember
-  let day = 0, daysUntil = 0;
-  if (m === 12) day = Math.min(d, 24);
-  else if (m === 1) day = 24;
-  else {
-    const now = Date.UTC(y, m - 1, d), start = Date.UTC(y, 11, 1);
-    daysUntil = Math.round((start - now) / 86400000);
-  }
-  return { year, day, daysUntil };
-}
-
-function adventScore(e) { return (e.kruste || 0) + (e.brot || 0) + (e.fleisch || 0); }
-
-function adventLivePool() {
-  const wien = entries.filter(e => typeof e.gesamt === 'number').map(e => ({ src: 'w', e }));
-  const comm = (typeof blEntries !== 'undefined' ? blEntries : [])
-    .filter(e => typeof e.gesamt === 'number' && !e.honorable).map(e => ({ src: 'c', e }));
-  return [...wien, ...comm]
-    .sort((a, b) => (b.e.gesamt - a.e.gesamt) || (adventScore(b.e) - adventScore(a.e)) || ((a.e.id || 0) - (b.e.id || 0)))
-    .slice(0, 24);
-}
-
-function adventSnapshot(e) {
-  const { photoB64, comments, ...rest } = e;
-  return JSON.parse(JSON.stringify(rest));
-}
-
-// Liefert die Liste Platz 1 … 24 (eingefroren, falls vorhanden)
-function adventList() {
-  const { year } = adventNow();
-  const frozen = window._adventFB && window._adventFB[year];
-  if (frozen && Array.isArray(frozen.list)) {
-    return frozen.list.map(it => {
-      const pool = it.src === 'w' ? entries : (typeof blEntries !== 'undefined' ? blEntries : []);
-      const live = pool.find(x => x.id === it.id);
-      return { src: it.src, e: live ? normalizeEntry(live) : normalizeEntry(it.snap || { name: '?', gesamt: null }) };
-    });
-  }
-  return adventLivePool();
-}
-
-function adventMaybeFreeze() {
-  const { year, day } = adventNow();
-  if (day < 1 || !fbAvailable()) return;
-  if (!window._adventLoaded || !window._fbEntriesLoaded || !window._fbBLLoaded) return;
-  if (window._adventFB && window._adventFB[year]) return;
-  if (window._adventFreezing) return;
-  const pool = adventLivePool();
-  if (!pool.length) return;
-  window._adventFreezing = true;
-  const data = {
-    frozenAt: new Date().toISOString(),
-    list: pool.map(it => ({ src: it.src, id: it.e.id, snap: adventSnapshot(it.e) })),
-  };
-  window._fb.set(window._fb.ref(window._fb.db, 'advent/' + year), data)
-    .catch(err => { console.error('Advent einfrieren:', err); window._adventFreezing = false; });
-}
-
-window._onAdvent = function() {
-  adventMaybeFreeze();
-  if (document.getElementById('tab-advent')?.classList.contains('active')) renderAdvent();
-};
-
-function adventSelect(d) { adventSelected = d; renderAdvent(); 
-  document.getElementById('adventToday')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-
-function renderAdvent() {
-  const todayEl = document.getElementById('adventToday');
-  const grid = document.getElementById('adventGrid');
-  const note = document.getElementById('adventNote');
-  if (!todayEl || !grid) return;
-  adventMaybeFreeze();
-
-  const { year, day, daysUntil } = adventNow();
-  const list = adventList();                       // Index 0 = Platz 1
-  const itemFor = d => list[24 - d] || null;       // Türchen d → Platz 25-d
-  const canOpen = d => d <= day || adminMode;
-
-  if (adventSelected === null || !canOpen(adventSelected)) adventSelected = day >= 1 ? day : null;
-
-  // Hervorgehobenes Türchen
-  todayEl.innerHTML = '';
-  if (adventSelected === null) {
-    todayEl.innerHTML = `<div class="advent-countdown">
-      <div class="big">${daysUntil}</div>
-      <div style="margin-top:0.4rem;">${daysUntil === 1 ? 'Tag' : 'Tage'} bis zum ersten Türchen</div>
-      <div style="font-size:0.8rem;color:var(--text-weich);margin-top:0.5rem;font-style:italic;">Ab 1. Dezember öffnet sich jeden Tag ein Leberkäse.</div>
-    </div>`;
-  } else {
-    const it = itemFor(adventSelected);
-    const platz = 25 - adventSelected;
-    const label = document.createElement('div');
-    label.className = 'advent-today-label';
-    const isToday = adventSelected === day;
-    label.innerHTML = `<strong>Türchen ${adventSelected}</strong>${isToday ? ' · heute' : ''}${adventSelected > day ? ' · Vorschau' : ''}<br>Platz ${platz} von 24
-      ${it ? `<span class="advent-src">${it.src === 'w' ? '🏆 Wien-Rangliste' : '🌍 Community'}</span>` : ''}`;
-    const wrap = document.createElement('div');
-    wrap.className = 'advent-today';
-    const inner = document.createElement('div');
-    inner.appendChild(label);
-    if (it) inner.appendChild(it.src === 'w' ? makeCard(it.e, platz) : makeBLCard(it.e, platz));
-    else inner.insertAdjacentHTML('beforeend', '<div class="advent-countdown">Hinter diesem Türchen ist leider noch nichts. 🧱</div>');
-    wrap.appendChild(inner);
-    todayEl.appendChild(wrap);
-  }
-
-  // 24 Türchen
-  grid.innerHTML = '';
-  for (let d = 1; d <= 24; d++) {
-    const b = document.createElement('button');
-    const open = d <= day;
-    const it = itemFor(d);
-    b.className = 'advent-door ' + (open ? 'open' : 'locked') + (d === day ? ' today' : '') +
-      (d === 24 ? ' day24' : '') + (d === adventSelected ? ' selected' : '') + (!open && adminMode ? ' preview' : '');
-    b.innerHTML = open
-      ? `${d}<small>${it ? it.e.name : ''}</small>`
-      : `${d}${d === 24 ? '<small>★</small>' : ''}`;
-    if (canOpen(d)) b.onclick = () => adventSelect(d);
-    else b.disabled = true;
-    b.title = open && it ? `Türchen ${d}: ${it.e.name}` : `Türchen ${d}`;
-    grid.appendChild(b);
-  }
-
-  const frozen = window._adventFB && window._adventFB[year];
-  note.textContent = frozen
-    ? 'Reihenfolge festgelegt am 1. Dezember. Neue Bewertungen ändern den Kalender nicht mehr.'
-    : (adminMode ? 'Admin-Vorschau: Alle Türchen anklickbar. Stand jetzt, Reihenfolge wird am 1. Dezember eingefroren.'
-                 : 'Die Reihenfolge wird am 1. Dezember nach dem aktuellen Ranking festgelegt.');
-}
-
-// ─── EHEMALS LUXUS ────────────────────────────────────
-// Luxus-Reiter wurde aufgelöst; die Einträge gehören jetzt zur Wien-Rangliste.
-// renderLuxusCards bleibt als Hook (wird bei jeder Datenänderung aufgerufen) und aktualisiert den Adventkalender.
-function renderLuxusCards() {
-  if (document.getElementById('tab-advent')?.classList.contains('active')) renderAdvent();
-}
-
 // ─── KOMMENTARE ───────────────────────────────────────
 let currentModalEntryId = null;
 
@@ -2755,7 +2567,7 @@ function renderStatistik() {
       <div class="stat-label">Bewertet</div>
     </div>
     <div class="stat-card">
-      <div class="stat-val">${all.length - rated.length}</div>
+      <div class="stat-val">${all.filter(e => !istGetestet(e)).length}</div>
       <div class="stat-label">Auf der Liste</div>
     </div>
     <div class="stat-card">
@@ -2834,7 +2646,7 @@ function renderStatistik() {
 
   <div class="stat-section" style="text-align:center;color:var(--text-weich);font-style:italic;font-size:0.85rem;">
     🏆 Bisher <strong style="color:var(--rot);">${rated.length}</strong> Leberkäse bewertet &nbsp;·&nbsp;
-    noch <strong style="color:var(--rot);">${all.length - rated.length}</strong> auf der Liste
+    noch <strong style="color:var(--rot);">${all.filter(e => !istGetestet(e)).length}</strong> auf der Liste
     ${worst.gesamt < 5 ? `&nbsp;·&nbsp; Schlimmster: ${worst.name} (${worst.gesamt.toFixed(2)}) 💀` : ''}
   </div>`;
 }
@@ -3051,7 +2863,6 @@ function normalizeBLEntry(e) {
 // Von Firebase-Modul aufgerufen wenn BL-Einträge sich ändern
 window._setBLEntries = function(fbBL) {
   if (!fbBL) return;
-  setTimeout(() => window._onAdvent && window._onAdvent(), 0);
   // Lokale Foto-Caches sichern, damit sie nicht von Firebase überschrieben werden
   const localB64 = {};
   blEntries.forEach(e => { if (e.photoB64) localB64[e.id] = e.photoB64; });
